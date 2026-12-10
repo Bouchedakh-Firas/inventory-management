@@ -1,6 +1,10 @@
 <template>
   <div class="app" :class="{ 'sidebar-collapsed': !isMobile && collapsed }">
-    <div v-if="isMobile && mobileOpen" class="sidebar-backdrop" @click="closeSidebar"></div>
+    <div
+      v-if="isMobile && mobileOpen"
+      class="sidebar-backdrop"
+      @click="closeSidebar"
+    ></div>
 
     <aside
       class="sidebar"
@@ -21,7 +25,15 @@
           aria-controls="sidebar-nav"
           @click="toggleSidebar"
         >
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
             <rect x="3" y="4" width="14" height="12" rx="1.5" />
             <path d="M8 4v12" />
             <path v-if="isRail" d="M11 8.5l1.5 1.5L11 11.5" />
@@ -30,41 +42,184 @@
         </button>
       </div>
       <nav id="sidebar-nav" class="nav-tabs">
-          <router-link to="/" :class="{ active: $route.path === '/' }" @click="closeSidebar"
-            :title="isRail ? (t('nav.overview')) : null" :aria-label="t('nav.overview')">
-            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L10 4l7 6.5V16a1 1 0 01-1 1h-3v-5H7v5H4a1 1 0 01-1-1v-5.5z"/></svg>
-            <span class="nav-label">{{ t('nav.overview') }}</span>
-          </router-link>
-          <router-link to="/inventory" :class="{ active: $route.path === '/inventory' }" @click="closeSidebar"
-            :title="isRail ? (t('nav.inventory')) : null" :aria-label="t('nav.inventory')">
-            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l7-3 7 3v8l-7 3-7-3V6z"/><path d="M3 6l7 3 7-3M10 9v8"/></svg>
-            <span class="nav-label">{{ t('nav.inventory') }}</span>
-          </router-link>
-          <router-link to="/orders" :class="{ active: $route.path === '/orders' }" @click="closeSidebar"
-            :title="isRail ? (t('nav.orders')) : null" :aria-label="t('nav.orders')">
-            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8a1 1 0 011 1v13l-2.5-1.5L10 17l-2.5-1.5L5 17V4a1 1 0 011-1z"/><path d="M8 7h4M8 10h4"/></svg>
-            <span class="nav-label">{{ t('nav.orders') }}</span>
-          </router-link>
-          <router-link to="/spending" :class="{ active: $route.path === '/spending' }" @click="closeSidebar"
-            :title="isRail ? (t('nav.finance')) : null" :aria-label="t('nav.finance')">
-            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="14" height="10" rx="1.5"/><circle cx="10" cy="10" r="2"/></svg>
-            <span class="nav-label">{{ t('nav.finance') }}</span>
-          </router-link>
-          <router-link to="/demand" :class="{ active: $route.path === '/demand' }" @click="closeSidebar"
-            :title="isRail ? (t('nav.demandForecast')) : null" :aria-label="t('nav.demandForecast')">
-            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15l4-5 3 3 6-7"/><path d="M12 6h4v4"/></svg>
-            <span class="nav-label">{{ t('nav.demandForecast') }}</span>
-          </router-link>
-          <router-link to="/reports" :class="{ active: $route.path === '/reports' }" @click="closeSidebar"
-            :title="isRail ? ('Reports') : null" :aria-label="'Reports'">
-            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h6l4 4v9a1 1 0 01-1 1H6a1 1 0 01-1-1V4a1 1 0 011-1z"/><path d="M12 3v4h4M8 11h4M8 14h4"/></svg>
-            <span class="nav-label">Reports</span>
-          </router-link>
-          <router-link to="/restocking" :class="{ active: $route.path === '/restocking' }" @click="closeSidebar"
-            :title="isRail ? ('Restocking') : null" :aria-label="'Restocking'">
-            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a6 6 0 0110.5-4M16 10a6 6 0 01-10.5 4"/><path d="M15 3v3h-3M5 17v-3h3"/></svg>
-            <span class="nav-label">Restocking</span>
-          </router-link>
+        <router-link
+          to="/"
+          :class="{ active: $route.path === '/' }"
+          @click="closeSidebar"
+          :title="isRail ? t('nav.overview') : null"
+          :aria-label="t('nav.overview')"
+        >
+          <svg
+            class="nav-icon"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M3 10.5L10 4l7 6.5V16a1 1 0 01-1 1h-3v-5H7v5H4a1 1 0 01-1-1v-5.5z"
+            />
+          </svg>
+          <span class="nav-label">{{ t('nav.overview') }}</span>
+        </router-link>
+        <router-link
+          to="/inventory"
+          :class="{ active: $route.path === '/inventory' }"
+          @click="closeSidebar"
+          :title="isRail ? t('nav.inventory') : null"
+          :aria-label="t('nav.inventory')"
+        >
+          <svg
+            class="nav-icon"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 6l7-3 7 3v8l-7 3-7-3V6z" />
+            <path d="M3 6l7 3 7-3M10 9v8" />
+          </svg>
+          <span class="nav-label">{{ t('nav.inventory') }}</span>
+        </router-link>
+        <router-link
+          to="/orders"
+          :class="{ active: $route.path === '/orders' }"
+          @click="closeSidebar"
+          :title="isRail ? t('nav.orders') : null"
+          :aria-label="t('nav.orders')"
+        >
+          <svg
+            class="nav-icon"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M6 3h8a1 1 0 011 1v13l-2.5-1.5L10 17l-2.5-1.5L5 17V4a1 1 0 011-1z"
+            />
+            <path d="M8 7h4M8 10h4" />
+          </svg>
+          <span class="nav-label">{{ t('nav.orders') }}</span>
+        </router-link>
+        <router-link
+          to="/spending"
+          :class="{ active: $route.path === '/spending' }"
+          @click="closeSidebar"
+          :title="isRail ? t('nav.finance') : null"
+          :aria-label="t('nav.finance')"
+        >
+          <svg
+            class="nav-icon"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3" y="5" width="14" height="10" rx="1.5" />
+            <circle cx="10" cy="10" r="2" />
+          </svg>
+          <span class="nav-label">{{ t('nav.finance') }}</span>
+        </router-link>
+        <router-link
+          to="/demand"
+          :class="{ active: $route.path === '/demand' }"
+          @click="closeSidebar"
+          :title="isRail ? t('nav.demandForecast') : null"
+          :aria-label="t('nav.demandForecast')"
+        >
+          <svg
+            class="nav-icon"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 15l4-5 3 3 6-7" />
+            <path d="M12 6h4v4" />
+          </svg>
+          <span class="nav-label">{{ t('nav.demandForecast') }}</span>
+        </router-link>
+        <router-link
+          to="/reports"
+          :class="{ active: $route.path === '/reports' }"
+          @click="closeSidebar"
+          :title="isRail ? t('nav.reports') : null"
+          :aria-label="t('nav.reports')"
+        >
+          <svg
+            class="nav-icon"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M6 3h6l4 4v9a1 1 0 01-1 1H6a1 1 0 01-1-1V4a1 1 0 011-1z" />
+            <path d="M12 3v4h4M8 11h4M8 14h4" />
+          </svg>
+          <span class="nav-label">{{ t('nav.reports') }}</span>
+        </router-link>
+        <router-link
+          to="/restocking"
+          :class="{ active: $route.path === '/restocking' }"
+          @click="closeSidebar"
+          :title="isRail ? 'Restocking' : null"
+          :aria-label="'Restocking'"
+        >
+          <svg
+            class="nav-icon"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 10a6 6 0 0110.5-4M16 10a6 6 0 01-10.5 4" />
+            <path d="M15 3v3h-3M5 17v-3h3" />
+          </svg>
+          <span class="nav-label">Restocking</span>
+        </router-link>
+        <router-link
+          to="/backlog"
+          :class="{ active: $route.path === '/backlog' }"
+          @click="closeSidebar"
+          :title="isRail ? t('nav.backlog') : null"
+          :aria-label="t('nav.backlog')"
+        >
+          <svg
+            class="nav-icon"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 5h12M4 10h12M4 15h8" />
+          </svg>
+          <span class="nav-label">{{ t('nav.backlog') }}</span>
+        </router-link>
       </nav>
       <div class="sidebar-footer">
         <LanguageSwitcher />
@@ -116,7 +271,7 @@ export default {
     ProfileMenu,
     ProfileDetailsModal,
     TasksModal,
-    LanguageSwitcher
+    LanguageSwitcher,
   },
   setup() {
     const { currentUser } = useAuth()
@@ -142,9 +297,10 @@ export default {
       }
     })
 
-    const mobileQuery = typeof window !== 'undefined' && window.matchMedia
-      ? window.matchMedia('(max-width: 899px)')
-      : null
+    const mobileQuery =
+      typeof window !== 'undefined' && window.matchMedia
+        ? window.matchMedia('(max-width: 899px)')
+        : null
     const isMobile = ref(mobileQuery ? mobileQuery.matches : false)
     const mobileOpen = ref(false)
     const onMediaChange = (e) => {
@@ -152,13 +308,17 @@ export default {
       mobileOpen.value = false
     }
 
-    const isRail = computed(() => (isMobile.value ? !mobileOpen.value : collapsed.value))
+    const isRail = computed(() =>
+      isMobile.value ? !mobileOpen.value : collapsed.value,
+    )
     const toggleSidebar = () => {
       if (isMobile.value) mobileOpen.value = !mobileOpen.value
       else collapsed.value = !collapsed.value
     }
     // Used by nav links and backdrop: only affects the small-screen overlay
-    const closeSidebar = () => { mobileOpen.value = false }
+    const closeSidebar = () => {
+      mobileOpen.value = false
+    }
     const onKeydown = (e) => {
       if (e.key === 'Escape' && mobileOpen.value) mobileOpen.value = false
     }
@@ -190,18 +350,20 @@ export default {
     const deleteTask = async (taskId) => {
       try {
         // Check if it's a mock task (from currentUser)
-        const isMockTask = currentUser.value.tasks.some(t => t.id === taskId)
+        const isMockTask = currentUser.value.tasks.some((t) => t.id === taskId)
 
         if (isMockTask) {
           // Remove from mock tasks
-          const index = currentUser.value.tasks.findIndex(t => t.id === taskId)
+          const index = currentUser.value.tasks.findIndex(
+            (t) => t.id === taskId,
+          )
           if (index !== -1) {
             currentUser.value.tasks.splice(index, 1)
           }
         } else {
           // Remove from API tasks
           await api.deleteTask(taskId)
-          apiTasks.value = apiTasks.value.filter(t => t.id !== taskId)
+          apiTasks.value = apiTasks.value.filter((t) => t.id !== taskId)
         }
       } catch (err) {
         console.error('Failed to delete task:', err)
@@ -211,15 +373,16 @@ export default {
     const toggleTask = async (taskId) => {
       try {
         // Check if it's a mock task (from currentUser)
-        const mockTask = currentUser.value.tasks.find(t => t.id === taskId)
+        const mockTask = currentUser.value.tasks.find((t) => t.id === taskId)
 
         if (mockTask) {
           // Toggle mock task status
-          mockTask.status = mockTask.status === 'pending' ? 'completed' : 'pending'
+          mockTask.status =
+            mockTask.status === 'pending' ? 'completed' : 'pending'
         } else {
           // Toggle API task
           const updatedTask = await api.toggleTask(taskId)
-          const index = apiTasks.value.findIndex(t => t.id === taskId)
+          const index = apiTasks.value.findIndex((t) => t.id === taskId)
           if (index !== -1) {
             apiTasks.value[index] = updatedTask
           }
@@ -245,15 +408,16 @@ export default {
       showTasks,
       isMobile,
       mobileOpen,
+      collapsed,
       isRail,
       toggleSidebar,
       closeSidebar,
       tasks,
       addTask,
       deleteTask,
-      toggleTask
+      toggleTask,
     }
-  }
+  },
 }
 </script>
 
@@ -306,7 +470,9 @@ export default {
   --shadow-hover: 0 4px 12px rgba(20, 20, 19, 0.07);
 
   /* Fonts */
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, sans-serif;
   --font-serif: Georgia, 'Times New Roman', Times, serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
@@ -366,7 +532,9 @@ button:disabled,
   font-size: var(--font-body);
   font-weight: 500;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .btn-primary {
@@ -401,14 +569,18 @@ button:disabled,
   left: 0;
   bottom: 0;
   width: var(--sidebar-width);
-  transition: width var(--sidebar-transition), padding var(--sidebar-transition);
+  transition:
+    width var(--sidebar-transition),
+    padding var(--sidebar-transition);
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
   padding: var(--space-6) var(--space-4) var(--space-4);
   background: var(--color-bg);
   border-right: 1px solid var(--color-border);
-  z-index: var(--z-sidebar); /* below modals (1000+), dropdowns stay inside this stacking context */
+  z-index: var(
+    --z-sidebar
+  ); /* below modals (1000+), dropdowns stay inside this stacking context */
 }
 
 .logo {
@@ -451,7 +623,9 @@ button:disabled,
   font-weight: 500;
   font-size: var(--font-body);
   border-radius: var(--radius-control);
-  transition: color 0.15s ease, background-color 0.15s ease;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
 }
 
 .nav-icon {
@@ -669,7 +843,9 @@ button:disabled,
   border-radius: var(--radius-card);
   border: 1px solid var(--color-border);
   box-shadow: var(--shadow-card);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .stat-card:hover {
@@ -718,7 +894,9 @@ button:disabled,
   border: 1px solid var(--color-border);
   box-shadow: var(--shadow-card);
   margin-bottom: var(--space-4);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .card:hover {
