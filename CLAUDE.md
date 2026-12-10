@@ -70,7 +70,8 @@ npm install && npm run dev
 - Styles: `client/src/App.vue`
 
 ## Design System
-- Colors: Slate/gray (#0f172a, #64748b, #e2e8f0)
-- Status: green/blue/yellow/red
+- Theme: light-first, Anthropic-inspired. Ivory page `#faf9f5`, ink text `#141413`, clay accent `#d97757` for primary actions and active nav
+- Tokens are CSS custom properties on `:root` in `client/src/App.vue`. Full token list in `client/CLAUDE.md`
+- Status: green `#788c5d` / blue `#6a9bcc` / amber / red, only where they carry meaning
 - Charts: Custom SVG, CSS Grid for layouts
 - No emojis in UI
