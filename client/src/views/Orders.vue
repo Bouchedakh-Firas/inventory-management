@@ -5,6 +5,39 @@
       <p>{{ t('orders.description') }}</p>
     </div>
 
+    <div class="card submitted-card">
+      <div class="card-header">
+        <h3 class="card-title">Submitted Orders ({{ submittedOrders.length }})</h3>
+      </div>
+      <div v-if="submittedLoading" class="loading">{{ t('common.loading') }}</div>
+      <div v-else-if="submittedError" class="error">{{ submittedError }}</div>
+      <div v-else-if="submittedOrders.length === 0" class="submitted-empty">No submitted orders yet.</div>
+      <div v-else class="table-container">
+        <table class="orders-table">
+          <thead>
+            <tr>
+              <th class="col-order-number">{{ t('orders.table.orderNumber') }}</th>
+              <th class="col-items">{{ t('orders.table.items') }}</th>
+              <th class="col-value">{{ t('orders.table.totalValue') }}</th>
+              <th class="col-date">{{ t('orders.table.orderDate') }}</th>
+              <th class="col-date">{{ t('orders.table.expectedDelivery') }}</th>
+              <th class="col-date">Lead time (days)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="order in submittedOrders" :key="order.id">
+              <td class="col-order-number"><strong>{{ order.order_number }}</strong></td>
+              <td class="col-items">{{ t('orders.itemsCount', { count: (order.items || []).length }) }}</td>
+              <td class="col-value"><strong>{{ currencySymbol }}{{ Number(order.total_value || 0).toLocaleString() }}</strong></td>
+              <td class="col-date">{{ formatDate(order.order_date) }}</td>
+              <td class="col-date">{{ formatDate(order.expected_delivery) }}</td>
+              <td class="col-date">{{ getLeadTimeDays(order) }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
     <div v-if="loading" class="loading">{{ t('common.loading') }}</div>
     <div v-else-if="error" class="error">{{ error }}</div>
     <div v-else>
@@ -96,6 +129,34 @@ export default {
     const error = ref(null)
     const orders = ref([])
 
+    // Submitted orders: independent of the page filters
+    const submittedOrders = ref([])
+    const submittedLoading = ref(true)
+    const submittedError = ref(null)
+
+    const loadSubmittedOrders = async () => {
+      try {
+        submittedLoading.value = true
+        submittedError.value = null
+        const fetched = await api.getOrders({ status: 'Submitted' })
+        submittedOrders.value = [...fetched].sort(
+          (a, b) => new Date(b.order_date) - new Date(a.order_date)
+        )
+      } catch (err) {
+        submittedError.value = 'Failed to load submitted orders: ' + err.message
+      } finally {
+        submittedLoading.value = false
+      }
+    }
+
+    // Whole days between order date and expected delivery
+    const getLeadTimeDays = (order) => {
+      const start = new Date(order.order_date)
+      const end = new Date(order.expected_delivery)
+      if (isNaN(start.getTime()) || isNaN(end.getTime())) return '-'
+      return Math.round((end - start) / 86400000)
+    }
+
     // Use shared filters
     const {
       selectedPeriod,
@@ -153,13 +214,21 @@ export default {
       })
     }
 
-    onMounted(loadOrders)
+    onMounted(() => {
+      loadOrders()
+      loadSubmittedOrders()
+    })
 
     return {
       t,
       loading,
       error,
       orders,
+      submittedOrders,
+      submittedLoading,
+      submittedError,
+      getLeadTimeDays,
+      loadSubmittedOrders,
       getOrdersByStatus,
       getOrderStatusClass,
       formatDate,
@@ -210,7 +279,7 @@ export default {
 
 .items-summary {
   cursor: pointer;
-  color: #3b82f6;
+  color: var(--color-info-text);
   font-weight: 500;
   list-style: none;
   user-select: none;
@@ -234,7 +303,7 @@ export default {
 }
 
 .items-summary:hover {
-  color: #2563eb;
+  color: var(--color-accent-text);
   text-decoration: underline;
 }
 
@@ -244,10 +313,10 @@ export default {
   top: 100%;
   left: 0;
   margin-top: 0.5rem;
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-hover);
   padding: 0.75rem;
   z-index: 10;
   min-width: 300px;
@@ -259,7 +328,7 @@ export default {
   flex-direction: column;
   gap: 0.25rem;
   padding: 0.5rem;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .item-entry:last-child {
@@ -269,11 +338,20 @@ export default {
 .item-name {
   font-size: 0.875rem;
   font-weight: 500;
-  color: #0f172a;
+  color: var(--color-text-strong);
 }
 
 .item-meta {
   font-size: 0.813rem;
-  color: #64748b;
+  color: var(--color-text-muted);
+}
+.submitted-card {
+  margin-bottom: 1.5rem;
+}
+
+.submitted-empty {
+  padding: 1.5rem;
+  color: var(--color-text-muted);
+  text-align: center;
 }
 </style>

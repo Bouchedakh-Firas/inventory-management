@@ -345,6 +345,7 @@ watchDebounced(
 - ✅ Use computed properties for derived data
 - ✅ Always show loading and error states
 - ✅ Stick to Composition API throughout project
+- ✅ Always document non-obvious logic changes with comments
 
 ### API Integration
 
@@ -472,6 +473,22 @@ src/
 ├── api.js          # API client
 └── main.js         # App entry
 ```
+
+## Design System
+
+Light-first, Anthropic-inspired theme. All tokens are CSS custom properties on `:root` in `src/App.vue`. Use `var(--token)` in components; never hard-code hex values.
+
+- **Surfaces:** `--color-bg` ivory `#faf9f5` (page), `--color-surface` white (cards, modals), `--color-hover` `#f0eee6`
+- **Text:** `--color-text-strong` and `--color-text` ink `#141413`, `--color-text-muted` `#5e5d59`, `--color-text-subtle` `#87867f`
+- **Borders:** `--color-border` `#e8e6dc`, `--color-border-strong` `#d1cfc5`
+- **Primary (clay):** `--color-accent` `#d97757` for primary buttons and the active nav item. `--color-accent-hover` `#c6613f` for hover and focus. Text on clay buttons is `--color-accent-on` (ink, not white, for contrast)
+- **Status (only where it carries meaning):** green `--color-success` `#788c5d`, blue `--color-info` `#6a9bcc`, amber `--color-warning`, red `--color-danger`. Each has `-text` and `-tint` variants for badges and alerts
+- **Type:** `--font-sans` (system UI stack) for body, `--font-serif` (Georgia fallback) for page and modal titles, `--font-mono` for code-like values
+- **Shape:** `--radius-card` 8px for cards and panels, `--radius-control` 6px for buttons, inputs and selects. Shadows: `--shadow-card`, `--shadow-hover`
+- **Spacing:** 4px base scale, `--space-1` to `--space-8`
+- **Layout:** Fixed left sidebar (`--sidebar-width`), collapsible to an icon rail. The rail is the small-screen mode below 900px
+- **Charts:** Custom SVG; color series with the status tokens or clay. Use CSS Grid for layouts
+- **No emojis in the UI**
 
 ## Quick Reference
 
